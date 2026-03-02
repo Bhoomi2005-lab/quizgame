@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "Strings are array of?",
+    "options": ["Integers", "Characters", "Objects", "Pointers"],
+    "correctAnswer": "Characters"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "Length of string can be found using?",
+    "options": ["size()", "length()", "count()", "Both size() and length()"],
+    "correctAnswer": "Both size() and length()"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "Time complexity of string concatenation?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+    "correctAnswer": "O(n)"
+  },
+  {
+    "id": 4,
+    "difficulty": "hard",
+    "question": "Palindrome checking takes?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+    "correctAnswer": "O(n)"
+  }
+]

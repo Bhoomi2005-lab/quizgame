@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "What is the index of first element in an array?",
+    "options": ["0", "1", "-1", "Depends"],
+    "correctAnswer": "0"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "Arrays store elements in?",
+    "options": ["Random order", "Contiguous memory", "Stack memory", "Heap objects only"],
+    "correctAnswer": "Contiguous memory"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "Time complexity of accessing an element in array?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "correctAnswer": "O(1)"
+  },
+  {
+    "id": 4,
+    "difficulty": "hard",
+    "question": "Dynamic array resizing takes?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+    "correctAnswer": "O(n)"
+  }
+]

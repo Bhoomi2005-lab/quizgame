@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "Recursion is when a function?",
+    "options": ["Calls itself", "Calls another function", "Stops execution", "Loops infinitely"],
+    "correctAnswer": "Calls itself"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "Base case in recursion prevents?",
+    "options": ["Compilation error", "Infinite recursion", "Memory leak", "Stack overflow only"],
+    "correctAnswer": "Infinite recursion"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "Recursion uses which data structure internally?",
+    "options": ["Queue", "Stack", "Array", "Linked list"],
+    "correctAnswer": "Stack"
+  },
+  {
+    "id": 4,
+    "difficulty": "hard",
+    "question": "Time complexity of Fibonacci recursion (without memoization)?",
+    "options": ["O(n)", "O(log n)", "O(2^n)", "O(n^2)"],
+    "correctAnswer": "O(2^n)"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "Stack follows which principle?",
+    "options": ["FIFO", "LIFO", "Random", "Sorted"],
+    "correctAnswer": "LIFO"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "Which operation removes element from stack?",
+    "options": ["Push", "Pop", "Insert", "Delete"],
+    "correctAnswer": "Pop"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "Time complexity of push operation?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "correctAnswer": "O(1)"
+  },
+  {
+    "id": 4,
+    "difficulty": "hard",
+    "question": "Stack can be implemented using?",
+    "options": ["Array", "Linked List", "Both", "Queue"],
+    "correctAnswer": "Both"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "Queue follows which principle?",
+    "options": ["LIFO", "FIFO", "Random", "Sorted"],
+    "correctAnswer": "FIFO"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "Which operation removes element from queue?",
+    "options": ["Enqueue", "Dequeue", "Push", "Pop"],
+    "correctAnswer": "Dequeue"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "Circular queue is used to?",
+    "options": ["Avoid overflow", "Avoid underflow", "Increase memory", "Decrease memory"],
+    "correctAnswer": "Avoid overflow"
+  },
+  {
+    "id": 4,
+    "difficulty": "hard",
+    "question": "Time complexity of enqueue operation?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "correctAnswer": "O(1)"
+  }
+]

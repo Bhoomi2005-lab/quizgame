@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "Linked list elements are stored in?",
+    "options": ["Contiguous memory", "Random memory", "Stack memory", "Heap only"],
+    "correctAnswer": "Random memory"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "Doubly linked list has?",
+    "options": ["One pointer", "Two pointers", "Three pointers", "No pointer"],
+    "correctAnswer": "Two pointers"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "Insertion at head takes?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "correctAnswer": "O(1)"
+  },
+  {
+    "id": 4,
+    "difficulty": "hard",
+    "question": "Searching in linked list takes?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "correctAnswer": "O(n)"
+  }
+]
