@@ -1,0 +1,14 @@
+{
+  "name": "dsa-quiz-backend",
+  "version": "1.0.0",
+  "description": "DSA Quiz Game Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Bhoomi",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
