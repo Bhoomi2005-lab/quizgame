@@ -33,6 +33,7 @@ const startGame = (req, res) => {
     score: 0,
     difficulty: "easy",
     correctStreak: 0
+    
   };
 
   sessions.push(newSession);
@@ -131,13 +132,41 @@ const submitAnswer = (req, res) => {
 
   let isCorrect = false;
 
+  // ✅ ANSWER CHECK BLOCK
   if (question.correctAnswer === selectedAnswer) {
     userSession.score += 10;
     userSession.correctStreak += 1;
     isCorrect = true;
+
+    // Difficulty upgrade logic (inside correct block)
+    if (userSession.correctStreak >= 5) {
+      userSession.difficulty = "hard";
+    } else if (userSession.correctStreak >= 3) {
+      userSession.difficulty = "medium";
+    }
+
   } else {
+    // ❌ WRONG ANSWER BLOCK
     userSession.health -= 10;
     userSession.correctStreak = 0;
+  }
+
+  // Game Over Check
+  if (userSession.health <= 0) {
+    userSession.health = 0;
+  }
+
+  if (userSession.health === 0) {
+
+    const leaderboardPath = path.join(__dirname, "../../data/leaderboard.json");
+    const leaderboard = JSON.parse(fs.readFileSync(leaderboardPath));
+
+    leaderboard.push({
+      userId: userSession.userId,
+      score: userSession.score
+    });
+
+    fs.writeFileSync(leaderboardPath, JSON.stringify(leaderboard, null, 2));
   }
 
   // Save updated session
@@ -146,7 +175,10 @@ const submitAnswer = (req, res) => {
   res.json({
     correct: isCorrect,
     updatedScore: userSession.score,
-    updatedHealth: userSession.health
+    updatedHealth: userSession.health,
+    difficulty: userSession.difficulty,
+    gameOver: userSession.health === 0
+    
   });
 };
 
