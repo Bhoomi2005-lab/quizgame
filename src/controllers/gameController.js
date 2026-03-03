@@ -93,4 +93,61 @@ const getQuestion = (req, res) => {
 };
 
 
-module.exports = { startGame, getQuestion };
+
+
+
+//============POST SUBMIT ANSWER=========================//
+
+const submitAnswer = (req, res) => {
+  const { userId, questionId, selectedAnswer } = req.body;
+
+  if (!userId || !questionId || !selectedAnswer) {
+    return res.status(400).json({ message: "Missing required fields" });
+  }
+
+  const sessionPath = path.join(__dirname, "../../data/sessions.json");
+  const sessions = JSON.parse(fs.readFileSync(sessionPath));
+
+  const userSession = sessions.find(s => s.userId === userId);
+
+  if (!userSession) {
+    return res.status(404).json({ message: "Session not found" });
+  }
+
+  const topic = userSession.topic;
+
+  const questionPath = path.join(
+    __dirname,
+    `../../data/questions/${topic}.json`
+  );
+
+  const questions = JSON.parse(fs.readFileSync(questionPath));
+
+  const question = questions.find(q => q.id === questionId);
+
+  if (!question) {
+    return res.status(404).json({ message: "Question not found" });
+  }
+
+  let isCorrect = false;
+
+  if (question.correctAnswer === selectedAnswer) {
+    userSession.score += 10;
+    userSession.correctStreak += 1;
+    isCorrect = true;
+  } else {
+    userSession.health -= 10;
+    userSession.correctStreak = 0;
+  }
+
+  // Save updated session
+  fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
+
+  res.json({
+    correct: isCorrect,
+    updatedScore: userSession.score,
+    updatedHealth: userSession.health
+  });
+};
+
+module.exports = { startGame, getQuestion, submitAnswer };
