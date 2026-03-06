@@ -11,8 +11,9 @@ const allowedTopics = [
 ];
 
 
-// ================== START GAME ==================
+// ================= START GAME =================
 const startGame = (req, res) => {
+
   const { userId, topic } = req.body;
 
   if (!userId || !topic) {
@@ -24,7 +25,15 @@ const startGame = (req, res) => {
   }
 
   const sessionPath = path.join(__dirname, "../../data/sessions.json");
-  const sessions = JSON.parse(fs.readFileSync(sessionPath));
+
+  let sessions = [];
+
+  if (fs.existsSync(sessionPath)) {
+    sessions = JSON.parse(fs.readFileSync(sessionPath));
+  }
+
+  // remove old session for same user
+  sessions = sessions.filter(s => s.userId !== userId);
 
   const newSession = {
     userId,
@@ -32,8 +41,8 @@ const startGame = (req, res) => {
     health: 100,
     score: 0,
     difficulty: "easy",
-    correctStreak: 0
-    
+    correctStreak: 0,
+    askedQuestions: []
   };
 
   sessions.push(newSession);
@@ -44,11 +53,15 @@ const startGame = (req, res) => {
     message: "Game started successfully",
     session: newSession
   });
+
 };
 
 
-// ================== GET QUESTION ==================
+
+
+// ================= GET QUESTION =================
 const getQuestion = (req, res) => {
+
   const { userId } = req.query;
 
   if (!userId) {
@@ -74,13 +87,24 @@ const getQuestion = (req, res) => {
 
   const questions = JSON.parse(fs.readFileSync(questionPath));
 
+  // filter by difficulty + remove asked questions
   const filteredQuestions = questions.filter(
-    q => q.difficulty === difficulty
+    q => q.difficulty === difficulty && !userSession.askedQuestions.includes(q.id)
   );
 
   if (filteredQuestions.length === 0) {
-    return res.status(404).json({ message: "No questions available" });
+
+  // try next difficulty
+  if (difficulty === "easy") userSession.difficulty = "medium";
+  else if (difficulty === "medium") userSession.difficulty = "hard";
+  else {
+    return res.json({ message: "No more questions available" });
   }
+
+  fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
+
+  return getQuestion(req, res);
+}
 
   const randomIndex = Math.floor(
     Math.random() * filteredQuestions.length
@@ -88,18 +112,24 @@ const getQuestion = (req, res) => {
 
   const selectedQuestion = filteredQuestions[randomIndex];
 
+  // store asked question
+  userSession.askedQuestions.push(selectedQuestion.id);
+
+  fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
+
+  // hide correct answer
   const { correctAnswer, ...questionWithoutAnswer } = selectedQuestion;
 
   res.json(questionWithoutAnswer);
+
 };
 
 
 
 
-
-//============POST SUBMIT ANSWER=========================//
-
+// ================= SUBMIT ANSWER =================
 const submitAnswer = (req, res) => {
+
   const { userId, questionId, selectedAnswer } = req.body;
 
   if (!userId || !questionId || !selectedAnswer) {
@@ -132,34 +162,48 @@ const submitAnswer = (req, res) => {
 
   let isCorrect = false;
 
-  // ✅ ANSWER CHECK BLOCK
+  // ===== Correct Answer =====
   if (question.correctAnswer === selectedAnswer) {
+
     userSession.score += 10;
     userSession.correctStreak += 1;
     isCorrect = true;
 
-    // Difficulty upgrade logic (inside correct block)
+    // difficulty upgrade
     if (userSession.correctStreak >= 5) {
       userSession.difficulty = "hard";
-    } else if (userSession.correctStreak >= 3) {
+    }
+
+    else if (userSession.correctStreak >= 3) {
       userSession.difficulty = "medium";
     }
 
-  } else {
-    // ❌ WRONG ANSWER BLOCK
-    userSession.health -= 10;
-    userSession.correctStreak = 0;
   }
 
-  // Game Over Check
+  // ===== Wrong Answer =====
+  else {
+
+    userSession.health -= 10;
+    userSession.correctStreak = 0;
+
+  }
+
+  // health safety
   if (userSession.health <= 0) {
     userSession.health = 0;
   }
 
+
+  // ================= GAME OVER =================
   if (userSession.health === 0) {
 
     const leaderboardPath = path.join(__dirname, "../../data/leaderboard.json");
-    const leaderboard = JSON.parse(fs.readFileSync(leaderboardPath));
+
+    let leaderboard = [];
+
+    if (fs.existsSync(leaderboardPath)) {
+      leaderboard = JSON.parse(fs.readFileSync(leaderboardPath));
+    }
 
     leaderboard.push({
       userId: userSession.userId,
@@ -169,17 +213,22 @@ const submitAnswer = (req, res) => {
     fs.writeFileSync(leaderboardPath, JSON.stringify(leaderboard, null, 2));
   }
 
-  // Save updated session
+  // save session
   fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
 
+
   res.json({
+
     correct: isCorrect,
+    correctAnswer: question.correctAnswer,
     updatedScore: userSession.score,
     updatedHealth: userSession.health,
     difficulty: userSession.difficulty,
     gameOver: userSession.health === 0
-    
+
   });
+
 };
+
 
 module.exports = { startGame, getQuestion, submitAnswer };

@@ -1,91 +1,42 @@
-let currentQuestionId = null;
+<!DOCTYPE html>
+<html>
 
-// ================= START GAME =================
-function startGame() {
-  const userId = document.getElementById("username").value;
-  const topic = document.getElementById("topic").value;
+<head>
+  <title>DSA Quiz Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-  if (!userId) {
-    alert("Please enter username");
-    return;
-  }
+<body>
 
-  fetch("/api/game/start", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userId, topic })
-  })
-  .then(res => res.json())
-  .then(data => {
-    if (data.message) {
-      localStorage.setItem("userId", userId);
-      window.location.href = "game.html";
-    } else {
-      alert("Failed to start game");
-    }
-  })
-  .catch(err => console.error("Error:", err));
-}
+  <div class="container">
 
-// ================= LOAD QUESTION =================
-function loadQuestion() {
-  const userId = localStorage.getItem("userId");
+    <h2>DSA QUIZ ARENA ⚡</h2>
 
-  if (!userId) {
-    window.location.href = "index.html";
-    return;
-  }
+    <!-- STATUS -->
+    <div id="status">
+      <p>Score: <span id="score">0</span></p>
+      <p>Health: <span id="health">100</span></p>
+      <p>Difficulty: <span id="difficulty">easy</span></p>
+      <p>⏱ Time Left: <span id="timer">15</span>s</p>
+    </div>
 
-  fetch(`/api/game/question?userId=${userId}`)
-    .then(res => res.json())
-    .then(data => {
-      if (data.message) {
-        alert(data.message);
-        return;
-      }
+    <!-- QUESTION -->
+    <h3 id="questionText">Loading question...</h3>
 
-      currentQuestionId = data.id;
+    <!-- FEEDBACK MESSAGE -->
+    <p id="feedback"></p>
 
-      document.getElementById("questionText").innerText = data.question;
+    <!-- OPTIONS -->
+    <div id="options"></div>
 
-      const optionsDiv = document.getElementById("options");
-      optionsDiv.innerHTML = "";
+  </div>
 
-      data.options.forEach(option => {
-        const btn = document.createElement("button");
-        btn.innerText = option;
-        btn.onclick = () => submitAnswer(option);
-        optionsDiv.appendChild(btn);
-      });
-    })
-    .catch(err => console.error("Error:", err));
-}
+  <script src="script.js"></script>
 
-// ================= SUBMIT ANSWER =================
-function submitAnswer(selectedAnswer) {
-  const userId = localStorage.getItem("userId");
+  <script>
+    loadQuestion();
+  </script>
 
-  fetch("/api/game/answer", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      userId,
-      questionId: currentQuestionId,
-      selectedAnswer
-    })
-  })
-  .then(res => res.json())
-  .then(data => {
-    document.getElementById("score").innerText = data.updatedScore;
-    document.getElementById("health").innerText = data.updatedHealth;
-    document.getElementById("difficulty").innerText = data.difficulty;
+</body>
 
-    if (data.gameOver) {
-      alert("Game Over!");
-      window.location.href = "leaderboard.html";
-    } else {
-      loadQuestion();
-    }
-  })
-  .catch(err => console.error("Error:", err));
-}
+</html>

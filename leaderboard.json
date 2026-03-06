@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "userId": "Bhoomi",
+    "score": 50
+  },
+  {
+    "userId": "Rahul",
+    "score": 30
+  }
+]

@@ -109,3 +109,67 @@ button:hover {
   0% { background-position: 0% 50%; }
   100% { background-position: 300% 50%; }
 }
+
+/* Leaderboard Section */
+
+#leaderboardList {
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* Leaderboard Cards */
+
+.leaderboard-item {
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  color: white;
+  font-size: 18px;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: 0 0 12px rgba(236,72,153,0.5);
+  transition: transform 0.2s ease;
+}
+
+.leaderboard-item:hover {
+  transform: scale(1.03);
+}
+
+/* Top Players */
+
+.first {
+  background: linear-gradient(90deg, gold, orange);
+  color: black;
+}
+
+.second {
+  background: linear-gradient(90deg, silver, gray);
+}
+
+.third {
+  background: linear-gradient(90deg, #cd7f32, #8b4513);
+}
+
+/* Score text */
+
+#finalScore {
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#feedback{
+  margin-top:15px;
+  font-size:18px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.correct{
+  color:#22c55e;
+}
+
+.wrong{
+  color:#ef4444;
+}
