@@ -27,10 +27,9 @@ function startGame() {
     window.location.href = "game.html";
 
   })
-  .catch(err => console.error("Error:", err));
+  .catch(err => console.error(err));
 
 }
-
 
 // ================= LOAD QUESTION =================
 function loadQuestion() {

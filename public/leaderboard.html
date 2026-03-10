@@ -35,29 +35,34 @@ function loadLeaderboard() {
     .then(res => res.json())
     .then(data => {
 
-       console.log(data);   // ADD THIS
+      const list = document.getElementById("leaderboardList");
 
-  const list = document.getElementById("leaderboardList");
+      list.innerHTML = "";
 
-      // sort by highest score
+      if(data.length === 0){
+        list.innerHTML = "<p>No scores yet</p>";
+        return;
+      }
+
+      // sort highest score first
       data.sort((a,b)=> b.score - a.score);
 
       data.forEach((player,index)=>{
 
         const div = document.createElement("div");
 
-        div.classList.add("leaderboard-item");
+        div.className = "leaderboard-item";
 
-        if(index === 0) div.classList.add("first");
-        if(index === 1) div.classList.add("second");
-        if(index === 2) div.classList.add("third");
-
-        div.innerText = `${index + 1}. ${player.userId} — Score: ${player.score}`;
+        div.innerHTML =
+          `<strong>${index + 1}. ${player.userId}</strong> — Score: ${player.score}`;
 
         list.appendChild(div);
 
       });
 
+    })
+    .catch(err => {
+      console.error("Leaderboard error:", err);
     });
 
 }
