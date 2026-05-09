@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizArena — Result</title>
+  <link rel="stylesheet" href="result.css">
+</head>
+<body>
+
+  <!-- Background elements -->
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <div class="result-container">
+    <div class="game-over-title">Game Over 🎮</div>
+    
+    <div class="score-label">Your Final Score</div>
+    <div class="score-value" id="score">0</div>
+    
+    <div class="msg-text" id="msg">...</div>
+
+    <div class="btn-group">
+      <a href="topics.html" class="btn btn-primary">Play Again</a>
+      <a href="leaderboard.html" class="btn">Leaderboard</a>
+    </div>
+  </div>
+
+  <!-- Floating Nav Bar -->
+  <div class="floating-nav">
+    <a href="home.html" class="nav-link">🏠 Home</a>
+    <a href="leaderboard.html" class="nav-link">🏆 Leaderboard</a>
+  </div>
+
+  <script>
+    const score = parseInt(localStorage.getItem("finalScore")) || 0;
+    
+    // Animate score counting up
+    const scoreEl = document.getElementById("score");
+    let currentScore = 0;
+    const increment = Math.ceil(score / 50) || 1;
+    
+    const countUp = setInterval(() => {
+      if (currentScore >= score) {
+        scoreEl.innerText = score;
+        clearInterval(countUp);
+      } else {
+        currentScore += increment;
+        if (currentScore > score) currentScore = score;
+        scoreEl.innerText = currentScore;
+      }
+    }, 20);
+
+    let msg = "";
+    if (score >= 40) msg = "🔥 DSA Master!";
+    else if (score >= 20) msg = "💪 Good Job!";
+    else msg = "📚 Practice more!";
+    
+    document.getElementById("msg").innerText = msg;
+  </script>
+
+</body>
+</html>

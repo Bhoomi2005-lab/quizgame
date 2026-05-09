@@ -1,5 +1,5 @@
-const fs = require("fs");
 const path = require("path");
+const { readJSON, writeJSON } = require("../utils/fileHelper");
 
 const allowedTopics = [
   "arrays",
@@ -14,11 +14,13 @@ const allowedTopics = [
 // ================= START GAME =================
 const startGame = (req, res) => {
 
-  const { userId, topic } = req.body;
+  let { userId, topic } = req.body;
 
   if (!userId || !topic) {
     return res.status(400).json({ message: "UserId and topic required" });
   }
+
+  userId = userId.trim().toLowerCase();
 
   if (!allowedTopics.includes(topic)) {
     return res.status(400).json({ message: "Invalid topic selected" });
@@ -26,13 +28,9 @@ const startGame = (req, res) => {
 
   const sessionPath = path.join(__dirname, "../../data/sessions.json");
 
-  let sessions = [];
+  let sessions = readJSON(sessionPath);
 
-  if (fs.existsSync(sessionPath)) {
-    sessions = JSON.parse(fs.readFileSync(sessionPath));
-  }
-
-  // remove old session for same user
+  // remove old session
   sessions = sessions.filter(s => s.userId !== userId);
 
   const newSession = {
@@ -47,13 +45,12 @@ const startGame = (req, res) => {
 
   sessions.push(newSession);
 
-  fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
+  writeJSON(sessionPath, sessions);
 
   res.json({
     message: "Game started successfully",
     session: newSession
   });
-
 };
 
 
@@ -69,9 +66,11 @@ const getQuestion = (req, res) => {
   }
 
   const sessionPath = path.join(__dirname, "../../data/sessions.json");
-  const sessions = JSON.parse(fs.readFileSync(sessionPath));
+  let sessions = readJSON(sessionPath);
 
-  const userSession = sessions.find(s => s.userId === userId);
+  const userSession = sessions.find(
+    s => s.userId === userId.trim().toLowerCase()
+  );
 
   if (!userSession) {
     return res.status(404).json({ message: "Session not found" });
@@ -85,43 +84,37 @@ const getQuestion = (req, res) => {
     `../../data/questions/${topic}.json`
   );
 
-  const questions = JSON.parse(fs.readFileSync(questionPath));
+  const questions = readJSON(questionPath);
 
-  // filter by difficulty + remove asked questions
-  const filteredQuestions = questions.filter(
-    q => q.difficulty === difficulty && !userSession.askedQuestions.includes(q.id)
+  let filteredQuestions = questions.filter(
+    q =>
+      q.difficulty === difficulty &&
+      !userSession.askedQuestions.includes(q.id)
   );
 
+  // 🔥 FALLBACK: If no questions left in current difficulty, grab ANY unused question
   if (filteredQuestions.length === 0) {
+    filteredQuestions = questions.filter(
+      q => !userSession.askedQuestions.includes(q.id)
+    );
+  }
 
-  // try next difficulty
-  if (difficulty === "easy") userSession.difficulty = "medium";
-  else if (difficulty === "medium") userSession.difficulty = "hard";
-  else {
+  // 🔥 NO QUESTIONS LEFT AT ALL → SAVE SCORE
+  if (filteredQuestions.length === 0) {
+    saveToLeaderboard(userSession);
     return res.json({ message: "No more questions available" });
   }
 
-  fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
-
-  return getQuestion(req, res);
-}
-
-  const randomIndex = Math.floor(
-    Math.random() * filteredQuestions.length
-  );
-
+  const randomIndex = Math.floor(Math.random() * filteredQuestions.length);
   const selectedQuestion = filteredQuestions[randomIndex];
 
-  // store asked question
   userSession.askedQuestions.push(selectedQuestion.id);
 
-  fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
+  writeJSON(sessionPath, sessions);
 
-  // hide correct answer
   const { correctAnswer, ...questionWithoutAnswer } = selectedQuestion;
 
   res.json(questionWithoutAnswer);
-
 };
 
 
@@ -133,13 +126,15 @@ const submitAnswer = (req, res) => {
   const { userId, questionId, selectedAnswer } = req.body;
 
   if (!userId || !questionId || !selectedAnswer) {
-    return res.status(400).json({ message: "Missing required fields" });
+    return res.status(400).json({ message: "Missing fields" });
   }
 
   const sessionPath = path.join(__dirname, "../../data/sessions.json");
-  const sessions = JSON.parse(fs.readFileSync(sessionPath));
+  let sessions = readJSON(sessionPath);
 
-  const userSession = sessions.find(s => s.userId === userId);
+  const userSession = sessions.find(
+    s => s.userId === userId.trim().toLowerCase()
+  );
 
   if (!userSession) {
     return res.status(404).json({ message: "Session not found" });
@@ -152,7 +147,7 @@ const submitAnswer = (req, res) => {
     `../../data/questions/${topic}.json`
   );
 
-  const questions = JSON.parse(fs.readFileSync(questionPath));
+  const questions = readJSON(questionPath);
 
   const question = questions.find(q => q.id === questionId);
 
@@ -162,73 +157,104 @@ const submitAnswer = (req, res) => {
 
   let isCorrect = false;
 
-  // ===== Correct Answer =====
+  // ✅ CORRECT
   if (question.correctAnswer === selectedAnswer) {
 
     userSession.score += 10;
     userSession.correctStreak += 1;
     isCorrect = true;
 
-    // difficulty upgrade
     if (userSession.correctStreak >= 5) {
       userSession.difficulty = "hard";
-    }
-
-    else if (userSession.correctStreak >= 3) {
+    } else if (userSession.correctStreak >= 3) {
       userSession.difficulty = "medium";
     }
 
-  }
+  } else {
 
-  // ===== Wrong Answer =====
-  else {
-
+    // ❌ WRONG / TIME UP
     userSession.health -= 10;
     userSession.correctStreak = 0;
-
   }
 
-  // health safety
   if (userSession.health <= 0) {
     userSession.health = 0;
   }
 
-
-  // ================= GAME OVER =================
+  // 🔥 GAME OVER
   if (userSession.health === 0) {
-
-    const leaderboardPath = path.join(__dirname, "../../data/leaderboard.json");
-
-    let leaderboard = [];
-
-    if (fs.existsSync(leaderboardPath)) {
-      leaderboard = JSON.parse(fs.readFileSync(leaderboardPath));
-    }
-
-    leaderboard.push({
-      userId: userSession.userId,
-      score: userSession.score
-    });
-
-    fs.writeFileSync(leaderboardPath, JSON.stringify(leaderboard, null, 2));
+    saveToLeaderboard(userSession);
   }
 
-  // save session
-  fs.writeFileSync(sessionPath, JSON.stringify(sessions, null, 2));
-
+  writeJSON(sessionPath, sessions);
 
   res.json({
-
     correct: isCorrect,
     correctAnswer: question.correctAnswer,
     updatedScore: userSession.score,
     updatedHealth: userSession.health,
     difficulty: userSession.difficulty,
     gameOver: userSession.health === 0
-
   });
-
 };
 
 
-module.exports = { startGame, getQuestion, submitAnswer };
+
+
+// ================= LEADERBOARD FUNCTION =================
+function saveToLeaderboard(userSession) {
+
+  const leaderboardPath = path.join(__dirname, "../../data/leaderboard.json");
+
+  let leaderboard = readJSON(leaderboardPath);
+
+  const existing = leaderboard.find(l => l.userId === userSession.userId);
+
+  if (existing) {
+    if (userSession.score > existing.score) {
+      existing.score = userSession.score;
+    }
+  } else {
+    leaderboard.push({
+      userId: userSession.userId,
+      score: userSession.score
+    });
+  }
+
+  writeJSON(leaderboardPath, leaderboard);
+}
+
+
+
+
+const User = require("../models/User");
+
+// ================= LEADERBOARD GET API =================
+const getLeaderboard = async (req, res) => {
+  try {
+    const leaderboardPath = path.join(__dirname, "../../data/leaderboard.json");
+    let leaderboard = readJSON(leaderboardPath);
+    
+    // Sort highest score first
+    leaderboard.sort((a, b) => b.score - a.score);
+    
+    // Fetch profile pics
+    const enrichedLeaderboard = await Promise.all(leaderboard.map(async (entry) => {
+      // Find user by username since userId is username in session
+      const user = await User.findOne({ username: entry.userId });
+      return {
+        ...entry,
+        profilePic: user ? user.profilePic : "",
+        accuracy: "100%", // Mock data for now
+        streak: "🔥 3" // Mock data for now
+      };
+    }));
+    
+    res.json(enrichedLeaderboard);
+  } catch (error) {
+    console.error("Leaderboard error:", error);
+    res.status(500).json({ message: "Server error fetching leaderboard" });
+  }
+};
+
+module.exports = { startGame, getQuestion, submitAnswer, getLeaderboard };

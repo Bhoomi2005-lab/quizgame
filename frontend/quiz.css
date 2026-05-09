@@ -1,0 +1,98 @@
+/* ===== BACKGROUND ===== */
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+
+  background: radial-gradient(circle at top, #0f172a, #020617);
+}
+
+/* glow overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0,255,255,0.1), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(191,0,255,0.1), transparent 40%);
+  pointer-events: none;
+}
+
+/* ===== QUIZ BOX ===== */
+.quiz-box {
+  position: relative;
+  z-index: 10;
+  max-width: 650px;
+  margin: 80px auto;
+  padding: 30px;
+
+  text-align: center;
+
+  background: rgba(255,255,255,0.03);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+
+  box-shadow: 0 0 25px rgba(0,255,255,0.1);
+}
+
+/* ===== TITLE ===== */
+#topicTitle {
+  font-size: 26px;
+  margin-bottom: 20px;
+
+  background: linear-gradient(90deg, #00f5ff, #bf00ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ===== QUESTION ===== */
+#question {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+/* ===== OPTIONS ===== */
+.option {
+  display: block;
+  width: 85%;
+  margin: 10px auto;
+  padding: 12px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+
+  background: rgba(255,255,255,0.05);
+  color: white;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* hover */
+.option:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #00f5ff, #bf00ff);
+}
+
+/* ===== SCORE & HEALTH ===== */
+p {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* ===== OPTIONAL: CORRECT / WRONG FEEDBACK ===== */
+.correct {
+  background: rgba(0,255,100,0.3) !important;
+}
+
+.wrong {
+  background: rgba(255,0,0,0.3) !important;
+}
+
+#timerBox {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #00f5ff;
+  font-size: 18px;
+}

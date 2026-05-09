@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizArena — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+  <div class="scanline"></div>
+  <div class="particles" id="particles"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav>
+    <a class="nav-logo" href="#">QuizArena</a>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Leaderboard</a></li>
+      <li><a href="#">Practice</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="nav-btn" onclick="showToast('🏆 Multiplayer coming soon!')">⚡ Play Now</button>
+
+      <!-- Profile -->
+      <div class="profile-wrap" id="profileWrap">
+        <div class="profile-avatar" id="profileAvatar" onclick="toggleDropdown()">
+          <img id="avatarImg" src="" alt="" style="display:none;">
+          <span id="avatarInitials">AB</span>
+          <div class="online-dot"></div>
+        </div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-avatar-sm">
+              <img id="dropAvatarImg" src="" alt="" style="display:none;">
+              <span id="dropInitials">AB</span>
+            </div>
+            <div>
+              <div class="dropdown-name" id="dropName">ArenaBlaster</div>
+              <div class="dropdown-handle">@arenablaster</div>
+            </div>
+          </div>
+          <label class="upload-label" for="photo-input">
+            <span class="icon">📷</span> Change Photo
+          </label>
+          <input type="file" id="photo-input" accept="image/*" onchange="handlePhoto(event)">
+          <button class="dropdown-item" onclick="showToast('👤 Profile page coming soon!')">
+            <span class="icon">👤</span> My Profile
+          </button>
+          <button class="dropdown-item" onclick="showToast('📊 Stats loading...')">
+            <span class="icon">📊</span> My Stats
+          </button>
+          <button class="dropdown-item" onclick="showToast('⚙️ Settings coming soon!')">
+            <span class="icon">⚙️</span> Settings
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item danger" onclick="showToast('👋 Logged out!')">
+            <span class="icon">🚪</span> Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <h1 class="hero-title">WELCOME TO<br>QUIZ ARENA</h1>
+    <p class="hero-sub">
+      Test your <strong>Data Structures &amp; Algorithms</strong> knowledge in real-time battles.
+      Climb the leaderboard. Earn XP. Become the arena champion.
+    </p>
+    <div class="hero-cta-row">
+      <button class="btn-outline" onclick="window.location.href='topics.html'">🗂 Browse Topics</button>
+    </div>
+
+  </section>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>

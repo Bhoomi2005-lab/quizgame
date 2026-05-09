@@ -1,30 +1,182 @@
 [
   {
-    "id": 1,
+    "id": 20,
     "difficulty": "easy",
     "question": "Linked list elements are stored in?",
-    "options": ["Contiguous memory", "Random memory", "Stack memory", "Heap only"],
-    "correctAnswer": "Random memory"
+    "options": [
+      "Contiguous memory",
+      "Nodes",
+      "Arrays",
+      "Stacks"
+    ],
+    "correctAnswer": "Nodes"
   },
   {
-    "id": 2,
+    "id": 21,
     "difficulty": "easy",
-    "question": "Doubly linked list has?",
-    "options": ["One pointer", "Two pointers", "Three pointers", "No pointer"],
-    "correctAnswer": "Two pointers"
+    "question": "Each node contains?",
+    "options": [
+      "Data only",
+      "Pointer only",
+      "Data and pointer",
+      "Index"
+    ],
+    "correctAnswer": "Data and pointer"
   },
   {
-    "id": 3,
+    "id": 22,
+    "difficulty": "easy",
+    "question": "First node is called?",
+    "options": [
+      "Head",
+      "Tail",
+      "Root",
+      "Top"
+    ],
+    "correctAnswer": "Head"
+  },
+  {
+    "id": 23,
+    "difficulty": "easy",
+    "question": "Last node points to?",
+    "options": [
+      "Null",
+      "Head",
+      "Itself",
+      "Random"
+    ],
+    "correctAnswer": "Null"
+  },
+  {
+    "id": 24,
+    "difficulty": "easy",
+    "question": "Linked list is?",
+    "options": [
+      "Static",
+      "Dynamic",
+      "Fixed",
+      "Sorted"
+    ],
+    "correctAnswer": "Dynamic"
+  },
+  {
+    "id": 25,
     "difficulty": "medium",
     "question": "Insertion at head takes?",
-    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
     "correctAnswer": "O(1)"
   },
   {
-    "id": 4,
-    "difficulty": "hard",
-    "question": "Searching in linked list takes?",
-    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "id": 26,
+    "difficulty": "medium",
+    "question": "Searching takes?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+    ],
     "correctAnswer": "O(n)"
+  },
+  {
+    "id": 27,
+    "difficulty": "medium",
+    "question": "Reversing a linked list takes?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(n)"
+  },
+  {
+    "id": 28,
+    "difficulty": "medium",
+    "question": "Extra space for linked list?",
+    "options": [
+      "Pointer space",
+      "No extra",
+      "Stack",
+      "Heap only"
+    ],
+    "correctAnswer": "Pointer space"
+  },
+  {
+    "id": 29,
+    "difficulty": "medium",
+    "question": "Traversal requires?",
+    "options": [
+      "Index",
+      "Pointer",
+      "Stack",
+      "Queue"
+    ],
+    "correctAnswer": "Pointer"
+  },
+  {
+    "id": 30,
+    "difficulty": "hard",
+    "question": "Detect loop uses?",
+    "options": [
+      "Binary search",
+      "Floyd cycle",
+      "DFS",
+      "BFS"
+    ],
+    "correctAnswer": "Floyd cycle"
+  },
+  {
+    "id": 31,
+    "difficulty": "hard",
+    "question": "Find middle element takes?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(n)"
+  },
+  {
+    "id": 32,
+    "difficulty": "hard",
+    "question": "Merge two lists takes?",
+    "options": [
+      "O(n+m)",
+      "O(n*m)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(n+m)"
+  },
+  {
+    "id": 33,
+    "difficulty": "hard",
+    "question": "Deleting node without head needs?",
+    "options": [
+      "Extra pointer",
+      "Copy next node",
+      "Stack",
+      "Queue"
+    ],
+    "correctAnswer": "Copy next node"
+  },
+  {
+    "id": 34,
+    "difficulty": "hard",
+    "question": "Cycle detection space?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(1)"
   }
 ]

@@ -1,0 +1,10 @@
+{
+  "name": "dsa-quiz-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for DSA Quiz Game",
+  "scripts": {
+    "dev": "npx serve -p 5000 ."
+  },
+  "author": "Bhoomi",
+  "license": "ISC"
+}

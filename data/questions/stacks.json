@@ -1,30 +1,182 @@
 [
   {
-    "id": 1,
+    "id": 35,
     "difficulty": "easy",
-    "question": "Stack follows which principle?",
-    "options": ["FIFO", "LIFO", "Random", "Sorted"],
+    "question": "Stack follows?",
+    "options": [
+      "FIFO",
+      "LIFO",
+      "Random",
+      "Priority"
+    ],
     "correctAnswer": "LIFO"
   },
   {
-    "id": 2,
+    "id": 36,
     "difficulty": "easy",
-    "question": "Which operation removes element from stack?",
-    "options": ["Push", "Pop", "Insert", "Delete"],
+    "question": "Top element is accessed by?",
+    "options": [
+      "Peek",
+      "Pop",
+      "Push",
+      "Insert"
+    ],
+    "correctAnswer": "Peek"
+  },
+  {
+    "id": 37,
+    "difficulty": "easy",
+    "question": "Adding element is?",
+    "options": [
+      "Push",
+      "Pop",
+      "Peek",
+      "Insert"
+    ],
+    "correctAnswer": "Push"
+  },
+  {
+    "id": 38,
+    "difficulty": "easy",
+    "question": "Removing element is?",
+    "options": [
+      "Push",
+      "Pop",
+      "Peek",
+      "Delete"
+    ],
     "correctAnswer": "Pop"
   },
   {
-    "id": 3,
+    "id": 39,
+    "difficulty": "easy",
+    "question": "Stack can be implemented using?",
+    "options": [
+      "Array",
+      "Linked list",
+      "Both",
+      "None"
+    ],
+    "correctAnswer": "Both"
+  },
+  {
+    "id": 40,
     "difficulty": "medium",
-    "question": "Time complexity of push operation?",
-    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "question": "Push complexity?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
     "correctAnswer": "O(1)"
   },
   {
-    "id": 4,
+    "id": 41,
+    "difficulty": "medium",
+    "question": "Applications of stack?",
+    "options": [
+      "Recursion",
+      "Queue",
+      "Sorting",
+      "Graph"
+    ],
+    "correctAnswer": "Recursion"
+  },
+  {
+    "id": 42,
+    "difficulty": "medium",
+    "question": "Balanced parentheses uses?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Tree",
+      "Array"
+    ],
+    "correctAnswer": "Stack"
+  },
+  {
+    "id": 43,
+    "difficulty": "medium",
+    "question": "Postfix evaluation uses?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Graph",
+      "Heap"
+    ],
+    "correctAnswer": "Stack"
+  },
+  {
+    "id": 44,
+    "difficulty": "medium",
+    "question": "Overflow occurs when?",
+    "options": [
+      "Full",
+      "Empty",
+      "Half",
+      "None"
+    ],
+    "correctAnswer": "Full"
+  },
+  {
+    "id": 45,
     "difficulty": "hard",
-    "question": "Stack can be implemented using?",
-    "options": ["Array", "Linked List", "Both", "Queue"],
-    "correctAnswer": "Both"
+    "question": "Next greater element uses?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Tree",
+      "Heap"
+    ],
+    "correctAnswer": "Stack"
+  },
+  {
+    "id": 46,
+    "difficulty": "hard",
+    "question": "Time complexity of stack operations?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(1)"
+  },
+  {
+    "id": 47,
+    "difficulty": "hard",
+    "question": "Min stack supports?",
+    "options": [
+      "Get min in O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "Get min in O(1)"
+  },
+  {
+    "id": 48,
+    "difficulty": "hard",
+    "question": "Stack using queue needs?",
+    "options": [
+      "One queue",
+      "Two queues",
+      "Heap",
+      "Tree"
+    ],
+    "correctAnswer": "Two queues"
+  },
+  {
+    "id": 49,
+    "difficulty": "hard",
+    "question": "Infix to postfix uses?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Heap",
+      "Tree"
+    ],
+    "correctAnswer": "Stack"
   }
 ]

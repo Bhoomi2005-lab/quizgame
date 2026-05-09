@@ -1,30 +1,182 @@
 [
   {
-    "id": 1,
+    "id": 5,
     "difficulty": "easy",
-    "question": "What is the index of first element in an array?",
-    "options": ["0", "1", "-1", "Depends"],
-    "correctAnswer": "0"
+    "question": "What is the last index of an array of size n?",
+    "options": [
+      "n",
+      "n-1",
+      "n+1",
+      "0"
+    ],
+    "correctAnswer": "n-1"
   },
   {
-    "id": 2,
+    "id": 6,
     "difficulty": "easy",
-    "question": "Arrays store elements in?",
-    "options": ["Random order", "Contiguous memory", "Stack memory", "Heap objects only"],
+    "question": "Which operation is fastest in an array?",
+    "options": [
+      "Insertion at middle",
+      "Deletion",
+      "Access by index",
+      "Search"
+    ],
+    "correctAnswer": "Access by index"
+  },
+  {
+    "id": 7,
+    "difficulty": "easy",
+    "question": "Array elements are stored in?",
+    "options": [
+      "Linked nodes",
+      "Contiguous memory",
+      "Trees",
+      "Hash tables"
+    ],
     "correctAnswer": "Contiguous memory"
   },
   {
-    "id": 3,
+    "id": 8,
+    "difficulty": "easy",
+    "question": "Which data structure uses indexing?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Array",
+      "Tree"
+    ],
+    "correctAnswer": "Array"
+  },
+  {
+    "id": 9,
+    "difficulty": "easy",
+    "question": "What happens if you access an invalid index?",
+    "options": [
+      "Compile error",
+      "Runtime error",
+      "Ignored",
+      "Auto corrected"
+    ],
+    "correctAnswer": "Runtime error"
+  },
+  {
+    "id": 10,
     "difficulty": "medium",
-    "question": "Time complexity of accessing an element in array?",
-    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "question": "Time complexity of inserting at beginning of array?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "correctAnswer": "O(n)"
+  },
+  {
+    "id": 11,
+    "difficulty": "medium",
+    "question": "Binary search works on?",
+    "options": [
+      "Unsorted array",
+      "Sorted array",
+      "Linked list",
+      "Stack"
+    ],
+    "correctAnswer": "Sorted array"
+  },
+  {
+    "id": 12,
+    "difficulty": "medium",
+    "question": "Space complexity of array is?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(n)"
+  },
+  {
+    "id": 13,
+    "difficulty": "medium",
+    "question": "Deleting last element takes?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
     "correctAnswer": "O(1)"
   },
   {
-    "id": 4,
-    "difficulty": "hard",
-    "question": "Dynamic array resizing takes?",
-    "options": ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+    "id": 14,
+    "difficulty": "medium",
+    "question": "Finding max element requires?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+    ],
     "correctAnswer": "O(n)"
+  },
+  {
+    "id": 15,
+    "difficulty": "hard",
+    "question": "Amortized time complexity of push in dynamic array?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(1)"
+  },
+  {
+    "id": 16,
+    "difficulty": "hard",
+    "question": "Worst case for search in unsorted array?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "correctAnswer": "O(n)"
+  },
+  {
+    "id": 17,
+    "difficulty": "hard",
+    "question": "Rotating array by k steps takes?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(n)"
+  },
+  {
+    "id": 18,
+    "difficulty": "hard",
+    "question": "Kadane’s algorithm is used for?",
+    "options": [
+      "Sorting",
+      "Max subarray sum",
+      "Searching",
+      "Reversing"
+    ],
+    "correctAnswer": "Max subarray sum"
+  },
+  {
+    "id": 19,
+    "difficulty": "hard",
+    "question": "Merging two sorted arrays takes?",
+    "options": [
+      "O(n+m)",
+      "O(n*m)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(n+m)"
   }
 ]

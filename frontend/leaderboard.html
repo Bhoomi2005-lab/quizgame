@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizArena — Leaderboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="result.css" />
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+  <div class="scanline"></div>
+
+  <div class="wrap">
+
+    <!-- Screen-reader summary -->
+    <h2 class="sr-only">QuizArena Leaderboard — Top DSA Champions ranked by quiz score</h2>
+
+    <!-- Header -->
+    <div class="lb-header">
+      <div class="lb-tag">✦ Hall of Fame</div>
+      <div class="lb-title">LEADERBOARD</div>
+      <div class="lb-sub">Scores earned from quiz battles · Updated live</div>
+    </div>
+
+    <!-- Table -->
+    <div class="lb-table" style="max-width: 600px; margin: 0 auto; background: rgba(20, 22, 30, 0.8); backdrop-filter: blur(10px); border-radius: 15px; border: 1px solid rgba(0, 245, 255, 0.2); padding: 20px;">
+      <div class="lb-thead" style="display: flex; justify-content: space-between; padding: 10px 15px; border-bottom: 2px solid rgba(0, 245, 255, 0.3); font-weight: bold; color: #00f5ff; text-transform: uppercase;">
+        <span style="flex:1;">Rank</span>
+        <span style="flex:2;">Player</span>
+        <span style="flex:1; text-align: right;">Score</span>
+      </div>
+      <div id="tbody"></div>
+    </div>
+
+  </div>
+
+  <!-- Floating Nav Bar -->
+  <div class="floating-nav">
+    <a href="home.html" class="nav-link">🏠 Home</a>
+    <a href="leaderboard.html" class="nav-link active">🏆 Leaderboard</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

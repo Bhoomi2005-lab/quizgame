@@ -1,30 +1,182 @@
 [
   {
-    "id": 1,
+    "id": 65,
     "difficulty": "easy",
-    "question": "Recursion is when a function?",
-    "options": ["Calls itself", "Calls another function", "Stops execution", "Loops infinitely"],
-    "correctAnswer": "Calls itself"
+    "question": "What is the base case in recursion?",
+    "options": [
+      "First call",
+      "Condition to stop recursion",
+      "Recursive call",
+      "Loop"
+    ],
+    "correctAnswer": "Condition to stop recursion"
   },
   {
-    "id": 2,
+    "id": 66,
     "difficulty": "easy",
-    "question": "Base case in recursion prevents?",
-    "options": ["Compilation error", "Infinite recursion", "Memory leak", "Stack overflow only"],
-    "correctAnswer": "Infinite recursion"
-  },
-  {
-    "id": 3,
-    "difficulty": "medium",
     "question": "Recursion uses which data structure internally?",
-    "options": ["Queue", "Stack", "Array", "Linked list"],
+    "options": [
+      "Queue",
+      "Stack",
+      "Array",
+      "Heap"
+    ],
     "correctAnswer": "Stack"
   },
   {
-    "id": 4,
-    "difficulty": "hard",
-    "question": "Time complexity of Fibonacci recursion (without memoization)?",
-    "options": ["O(n)", "O(log n)", "O(2^n)", "O(n^2)"],
+    "id": 67,
+    "difficulty": "easy",
+    "question": "Factorial of 0 is?",
+    "options": [
+      "0",
+      "1",
+      "Undefined",
+      "-1"
+    ],
+    "correctAnswer": "1"
+  },
+  {
+    "id": 68,
+    "difficulty": "easy",
+    "question": "Missing base case leads to?",
+    "options": [
+      "Compile error",
+      "Infinite recursion",
+      "Faster execution",
+      "No output"
+    ],
+    "correctAnswer": "Infinite recursion"
+  },
+  {
+    "id": 69,
+    "difficulty": "easy",
+    "question": "Recursion is an example of?",
+    "options": [
+      "Iteration",
+      "Self-calling function",
+      "Sorting",
+      "Searching"
+    ],
+    "correctAnswer": "Self-calling function"
+  },
+  {
+    "id": 70,
+    "difficulty": "medium",
+    "question": "Time complexity of recursive Fibonacci (naive)?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(2^n)",
+      "O(n^2)"
+    ],
     "correctAnswer": "O(2^n)"
+  },
+  {
+    "id": 71,
+    "difficulty": "medium",
+    "question": "Tail recursion means?",
+    "options": [
+      "Recursive call at end",
+      "Call in middle",
+      "No recursion",
+      "Loop only"
+    ],
+    "correctAnswer": "Recursive call at end"
+  },
+  {
+    "id": 72,
+    "difficulty": "medium",
+    "question": "Stack overflow occurs when?",
+    "options": [
+      "Too many recursive calls",
+      "Few calls",
+      "Base case exists",
+      "Loop ends"
+    ],
+    "correctAnswer": "Too many recursive calls"
+  },
+  {
+    "id": 73,
+    "difficulty": "medium",
+    "question": "Space complexity of recursion depends on?",
+    "options": [
+      "Input size",
+      "Call stack depth",
+      "Loop count",
+      "Compiler"
+    ],
+    "correctAnswer": "Call stack depth"
+  },
+  {
+    "id": 74,
+    "difficulty": "medium",
+    "question": "Divide and conquer uses?",
+    "options": [
+      "Recursion",
+      "Iteration",
+      "Stack only",
+      "Queue only"
+    ],
+    "correctAnswer": "Recursion"
+  },
+  {
+    "id": 75,
+    "difficulty": "hard",
+    "question": "Time complexity of merge sort?",
+    "options": [
+      "O(n log n)",
+      "O(n^2)",
+      "O(log n)",
+      "O(n)"
+    ],
+    "correctAnswer": "O(n log n)"
+  },
+  {
+    "id": 76,
+    "difficulty": "hard",
+    "question": "Backtracking is based on?",
+    "options": [
+      "Iteration",
+      "Recursion",
+      "Queue",
+      "Heap"
+    ],
+    "correctAnswer": "Recursion"
+  },
+  {
+    "id": 77,
+    "difficulty": "hard",
+    "question": "Space complexity of recursive merge sort?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+    ],
+    "correctAnswer": "O(log n)"
+  },
+  {
+    "id": 78,
+    "difficulty": "hard",
+    "question": "Tower of Hanoi moves required?",
+    "options": [
+      "2^n - 1",
+      "n^2",
+      "n log n",
+      "2n"
+    ],
+    "correctAnswer": "2^n - 1"
+  },
+  {
+    "id": 79,
+    "difficulty": "hard",
+    "question": "Memoization helps to?",
+    "options": [
+      "Increase time",
+      "Reduce repeated work",
+      "Increase space",
+      "Remove recursion"
+    ],
+    "correctAnswer": "Reduce repeated work"
   }
 ]

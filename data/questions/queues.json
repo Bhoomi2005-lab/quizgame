@@ -1,30 +1,182 @@
 [
   {
-    "id": 1,
+    "id": 50,
     "difficulty": "easy",
-    "question": "Queue follows which principle?",
-    "options": ["LIFO", "FIFO", "Random", "Sorted"],
+    "question": "Queue follows?",
+    "options": [
+      "LIFO",
+      "FIFO",
+      "Random",
+      "Priority"
+    ],
     "correctAnswer": "FIFO"
   },
   {
-    "id": 2,
+    "id": 51,
     "difficulty": "easy",
-    "question": "Which operation removes element from queue?",
-    "options": ["Enqueue", "Dequeue", "Push", "Pop"],
-    "correctAnswer": "Dequeue"
+    "question": "Insertion in queue is?",
+    "options": [
+      "Front",
+      "Rear",
+      "Middle",
+      "Top"
+    ],
+    "correctAnswer": "Rear"
   },
   {
-    "id": 3,
+    "id": 52,
+    "difficulty": "easy",
+    "question": "Deletion happens at?",
+    "options": [
+      "Front",
+      "Rear",
+      "Middle",
+      "Top"
+    ],
+    "correctAnswer": "Front"
+  },
+  {
+    "id": 53,
+    "difficulty": "easy",
+    "question": "Queue can be implemented using?",
+    "options": [
+      "Array",
+      "Linked list",
+      "Both",
+      "None"
+    ],
+    "correctAnswer": "Both"
+  },
+  {
+    "id": 54,
+    "difficulty": "easy",
+    "question": "Peek returns?",
+    "options": [
+      "Front element",
+      "Rear element",
+      "Middle",
+      "None"
+    ],
+    "correctAnswer": "Front element"
+  },
+  {
+    "id": 55,
     "difficulty": "medium",
-    "question": "Circular queue is used to?",
-    "options": ["Avoid overflow", "Avoid underflow", "Increase memory", "Decrease memory"],
-    "correctAnswer": "Avoid overflow"
+    "question": "Enqueue complexity?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(1)"
   },
   {
-    "id": 4,
-    "difficulty": "hard",
-    "question": "Time complexity of enqueue operation?",
-    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "id": 56,
+    "difficulty": "medium",
+    "question": "Dequeue complexity?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
     "correctAnswer": "O(1)"
+  },
+  {
+    "id": 57,
+    "difficulty": "medium",
+    "question": "Circular queue avoids?",
+    "options": [
+      "Overflow",
+      "Underflow",
+      "Wastage",
+      "Sorting"
+    ],
+    "correctAnswer": "Wastage"
+  },
+  {
+    "id": 58,
+    "difficulty": "medium",
+    "question": "Queue is used in?",
+    "options": [
+      "BFS",
+      "DFS",
+      "Sorting",
+      "Recursion"
+    ],
+    "correctAnswer": "BFS"
+  },
+  {
+    "id": 59,
+    "difficulty": "medium",
+    "question": "Priority queue uses?",
+    "options": [
+      "Heap",
+      "Stack",
+      "Array",
+      "List"
+    ],
+    "correctAnswer": "Heap"
+  },
+  {
+    "id": 60,
+    "difficulty": "hard",
+    "question": "Deque allows?",
+    "options": [
+      "Both ends operations",
+      "One end only",
+      "Middle only",
+      "None"
+    ],
+    "correctAnswer": "Both ends operations"
+  },
+  {
+    "id": 61,
+    "difficulty": "hard",
+    "question": "Queue using stacks requires?",
+    "options": [
+      "One stack",
+      "Two stacks",
+      "Heap",
+      "Tree"
+    ],
+    "correctAnswer": "Two stacks"
+  },
+  {
+    "id": 62,
+    "difficulty": "hard",
+    "question": "Time complexity of priority queue insert?",
+    "options": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correctAnswer": "O(log n)"
+  },
+  {
+    "id": 63,
+    "difficulty": "hard",
+    "question": "Sliding window maximum uses?",
+    "options": [
+      "Deque",
+      "Stack",
+      "Queue",
+      "Heap"
+    ],
+    "correctAnswer": "Deque"
+  },
+  {
+    "id": 64,
+    "difficulty": "hard",
+    "question": "Queue overflow occurs when?",
+    "options": [
+      "Full",
+      "Empty",
+      "Half",
+      "None"
+    ],
+    "correctAnswer": "Full"
   }
 ]
